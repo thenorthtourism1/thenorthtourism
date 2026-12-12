@@ -1,3 +1,8 @@
-// Owner: Faizan | 404 handler
+const notFound = (req, res, next) => {
+  res.status(404).json({
+    success: false,
+    message: `Route not found: ${req.method} ${req.originalUrl}`
+  });
+};
 
-// To be implemented.
+module.exports = notFound;

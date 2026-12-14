@@ -5,11 +5,11 @@ import MobileMenu from "./MobileMenu";
 export default function Navbar() {
   return (
     <nav
-      className="fixed top-4 left-0 right-0 z-50 px-3 sm:px-4"
+      className="fixed top-4 left-0 right-0 z-50 px-3 sm:px-5"
       data-purpose="site-navigation"
     >
-      <div className="max-w-7xl mx-auto">
-        <div className="glass-dark rounded-2xl px-4 sm:px-5 py-3 flex items-center justify-between gap-2 shadow-2xl transition-all duration-300">
+      <div className="max-w-[1440px] mx-auto">
+        <div className="glass-dark rounded-2xl px-3.5 sm:px-5 py-2.5 flex items-center justify-between gap-2 shadow-2xl transition-all duration-300">
           {/* Brand Logo */}
           <Link
             aria-label="North Tourism Home"
@@ -36,17 +36,17 @@ export default function Navbar() {
               <span className="text-white font-bold text-base sm:text-lg tracking-tight leading-none whitespace-nowrap group-hover:text-brand-accent transition-colors">
                 North Tourism
               </span>
-              <span className="hidden sm:inline text-brand-accent text-xs font-medium tracking-wide mt-1 whitespace-nowrap">
+              <span className="hidden sm:inline text-brand-accent text-[11px] font-medium tracking-wide mt-1 whitespace-nowrap">
                 Explore · Travel · Experience
               </span>
             </div>
           </Link>
 
           {/* Desktop Navigation Links */}
-          <div className="hidden xl:flex items-center gap-0.5 2xl:gap-1.5">
+          <div className="hidden xl:flex items-center gap-0.5 2xl:gap-1 min-w-0">
             <Link
               href="/"
-              className="px-3 py-2 rounded-full text-white bg-white/10 font-semibold text-sm 2xl:text-base flex items-center gap-1.5 whitespace-nowrap transition-all"
+              className="px-2.5 2xl:px-3 py-2 rounded-full text-white bg-white/10 font-semibold text-xs 2xl:text-sm flex items-center gap-1.5 whitespace-nowrap transition-all"
             >
               <svg
                 className="w-4 h-4 text-brand-accent shrink-0"
@@ -65,53 +65,53 @@ export default function Navbar() {
             </Link>
             <Link
               href="/#places"
-              className="px-2.5 2xl:px-3 py-2 rounded-full text-slate-200 hover:text-white hover:bg-white/5 font-medium text-sm 2xl:text-base whitespace-nowrap transition-all"
+              className="px-2 2xl:px-2.5 py-2 rounded-full text-slate-200 hover:text-white hover:bg-white/5 font-medium text-xs 2xl:text-sm whitespace-nowrap transition-all"
             >
               Places
             </Link>
             <Link
               href="/#stays"
-              className="px-2.5 2xl:px-3 py-2 rounded-full text-slate-200 hover:text-white hover:bg-white/5 font-medium text-sm 2xl:text-base whitespace-nowrap transition-all"
+              className="px-2 2xl:px-2.5 py-2 rounded-full text-slate-200 hover:text-white hover:bg-white/5 font-medium text-xs 2xl:text-sm whitespace-nowrap transition-all"
             >
               Stays
             </Link>
             <Link
               href="/#weather"
-              className="px-2.5 2xl:px-3 py-2 rounded-full text-slate-200 hover:text-white hover:bg-white/5 font-medium text-sm 2xl:text-base whitespace-nowrap transition-all"
+              className="px-2 2xl:px-2.5 py-2 rounded-full text-slate-200 hover:text-white hover:bg-white/5 font-medium text-xs 2xl:text-sm whitespace-nowrap transition-all"
             >
               Weather
             </Link>
             <Link
               href="/#gallery"
-              className="px-2.5 2xl:px-3 py-2 rounded-full text-slate-200 hover:text-white hover:bg-white/5 font-medium text-sm 2xl:text-base whitespace-nowrap transition-all"
+              className="px-2 2xl:px-2.5 py-2 rounded-full text-slate-200 hover:text-white hover:bg-white/5 font-medium text-xs 2xl:text-sm whitespace-nowrap transition-all"
             >
               Gallery
             </Link>
             <Link
               href="/#gallery"
-              className="px-2.5 2xl:px-3 py-2 rounded-full text-slate-200 hover:text-white hover:bg-white/5 font-medium text-sm 2xl:text-base whitespace-nowrap transition-all"
+              className="px-2 2xl:px-2.5 py-2 rounded-full text-slate-200 hover:text-white hover:bg-white/5 font-medium text-xs 2xl:text-sm whitespace-nowrap transition-all"
             >
               Stories
             </Link>
             <Link
               href="/#road-status"
-              className="px-2.5 2xl:px-3 py-2 rounded-full text-slate-200 hover:text-white hover:bg-white/5 font-medium text-sm 2xl:text-base whitespace-nowrap transition-all"
+              className="px-2 2xl:px-2.5 py-2 rounded-full text-slate-200 hover:text-white hover:bg-white/5 font-medium text-xs 2xl:text-sm whitespace-nowrap transition-all"
             >
               Hazard Map
             </Link>
             <Link
               href="/#how-it-works"
-              className="px-2.5 2xl:px-3 py-2 rounded-full text-slate-200 hover:text-white hover:bg-white/5 font-medium text-sm 2xl:text-base whitespace-nowrap transition-all"
+              className="px-2 2xl:px-2.5 py-2 rounded-full text-slate-200 hover:text-white hover:bg-white/5 font-medium text-xs 2xl:text-sm whitespace-nowrap transition-all"
             >
               Plan a Trip
             </Link>
           </div>
 
           {/* Right Hand Utility Actions */}
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 2xl:gap-2 shrink-0">
             <Link
               href="/#volunteer"
-              className="hidden 2xl:inline-flex items-center gap-1.5 border border-brand-accent/50 text-brand-accent hover:bg-brand-accent/10 px-3.5 min-h-[44px] rounded-full text-sm font-semibold whitespace-nowrap transition-all"
+              className="hidden xl:inline-flex items-center gap-1.5 border border-brand-accent/50 text-brand-accent hover:bg-brand-accent/10 px-3 min-h-[42px] rounded-full text-xs 2xl:text-sm font-semibold whitespace-nowrap transition-all"
             >
               <svg
                 className="w-4 h-4 shrink-0"
@@ -129,7 +129,7 @@ export default function Navbar() {
               Become a Volunteer
             </Link>
 
-            <div className="hidden sm:flex items-center text-sm font-semibold px-2.5 py-1.5 rounded-lg bg-white/10 text-white border border-white/10 whitespace-nowrap">
+            <div className="hidden sm:flex items-center text-xs 2xl:text-sm font-semibold px-2.5 py-1.5 rounded-lg bg-white/10 text-white border border-white/10 whitespace-nowrap">
               <span className="text-brand-accent">EN</span>
               <span className="mx-1 text-slate-400">|</span>
               <span className="text-slate-300">اردو</span>
@@ -137,7 +137,7 @@ export default function Navbar() {
 
             <Link
               href="/login"
-              className="hidden sm:inline-flex text-white hover:text-brand-accent font-medium text-sm 2xl:text-base items-center gap-1.5 px-2.5 min-h-[48px] whitespace-nowrap transition-colors"
+              className="hidden sm:inline-flex text-white hover:text-brand-accent font-medium text-xs 2xl:text-sm items-center gap-1 px-2 min-h-[44px] whitespace-nowrap transition-colors"
             >
               <svg
                 className="w-4 h-4 shrink-0"
@@ -157,7 +157,7 @@ export default function Navbar() {
 
             <Link
               href="/signup"
-              className="hidden sm:inline-flex bg-brand-primary hover:bg-brand-primaryDark text-white font-semibold text-sm 2xl:text-base px-4 2xl:px-5 min-h-[48px] rounded-full items-center gap-1.5 shadow-lg shadow-brand-primary/30 whitespace-nowrap transition-transform active:scale-95"
+              className="hidden sm:inline-flex bg-brand-primary hover:bg-brand-primaryDark text-white font-semibold text-xs 2xl:text-sm px-3.5 2xl:px-4 min-h-[44px] rounded-full items-center gap-1.5 shadow-lg shadow-brand-primary/30 whitespace-nowrap transition-transform active:scale-95"
             >
               <svg
                 className="w-4 h-4 shrink-0"

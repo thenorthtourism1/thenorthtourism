@@ -18,7 +18,11 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${inter.variable} scroll-smooth`}>
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`${inter.variable} scroll-smooth`}
+    >
       <body className="min-h-screen flex flex-col bg-[#F4FBF6] text-brand-ink antialiased selection:bg-brand-accent selection:text-brand-ink overflow-x-hidden">
         <Navbar />
         <div className="flex-1">{children}</div>

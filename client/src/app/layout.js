@@ -1,6 +1,7 @@
-// Story: WS-01 | Owner: Nazish | Root layout with Inter font, Navbar, and Footer
+// Story: WS-01 | Owner: Nazish | Root layout with Inter font, AuthProvider, Navbar, and Footer
 import { Inter } from "next/font/google";
 import "./globals.css";
+import { AuthProvider } from "@/context/AuthContext";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 
@@ -24,9 +25,11 @@ export default function RootLayout({ children }) {
       className={`${inter.variable} scroll-smooth`}
     >
       <body className="min-h-screen flex flex-col bg-[#F4FBF6] text-brand-ink antialiased selection:bg-brand-accent selection:text-brand-ink overflow-x-hidden">
-        <Navbar />
-        <div className="flex-1">{children}</div>
-        <Footer />
+        <AuthProvider>
+          <Navbar />
+          <div className="flex-1">{children}</div>
+          <Footer />
+        </AuthProvider>
       </body>
     </html>
   );

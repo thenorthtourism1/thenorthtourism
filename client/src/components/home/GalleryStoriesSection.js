@@ -113,7 +113,10 @@ export default function GalleryStoriesSection() {
         </div>
 
         {/* 3 User Story Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+        <div
+          id="stories"
+          className="scroll-mt-28 grid grid-cols-1 md:grid-cols-3 gap-6 mb-12"
+        >
           {stories.map((story) => (
             <article
               key={story.title}

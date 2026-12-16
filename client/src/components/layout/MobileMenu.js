@@ -3,6 +3,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useAuth } from "@/context/AuthContext";
+import { ROLE_LABELS, getRedirectPathForRole } from "@/lib/auth";
 
 const navLinks = [
   { label: "Home", href: "/" },
@@ -17,6 +19,10 @@ const navLinks = [
 
 export default function MobileMenu() {
   const [isOpen, setIsOpen] = useState(false);
+  const { user, role, isAuthenticated, logout } = useAuth();
+
+  const dashboardHref = getRedirectPathForRole(role);
+  const roleLabel = ROLE_LABELS[role] || "Member";
 
   return (
     <div className="xl:hidden">
@@ -100,22 +106,44 @@ export default function MobileMenu() {
               Become a Volunteer
             </Link>
 
-            <div className="grid grid-cols-2 gap-2.5">
-              <Link
-                href="/login"
-                onClick={() => setIsOpen(false)}
-                className="min-h-[48px] px-4 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white font-semibold text-base inline-flex items-center justify-center transition-colors"
-              >
-                Login
-              </Link>
-              <Link
-                href="/signup"
-                onClick={() => setIsOpen(false)}
-                className="min-h-[48px] px-5 rounded-full bg-brand-primary hover:bg-brand-primaryDark text-white font-semibold text-base inline-flex items-center justify-center shadow-md transition-colors"
-              >
-                Sign up
-              </Link>
-            </div>
+            {isAuthenticated && user ? (
+              <div className="grid grid-cols-2 gap-2.5">
+                <Link
+                  href={dashboardHref}
+                  onClick={() => setIsOpen(false)}
+                  className="min-h-[48px] px-4 rounded-full bg-brand-primary hover:bg-brand-primaryDark text-white font-semibold text-sm inline-flex items-center justify-center gap-1.5 shadow-md transition-colors"
+                >
+                  <span className="truncate">Dashboard ({roleLabel})</span>
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsOpen(false);
+                    logout("/login");
+                  }}
+                  className="min-h-[48px] px-4 rounded-full bg-red-500/20 hover:bg-red-500/30 border border-red-400/35 text-red-100 font-semibold text-base inline-flex items-center justify-center transition-colors cursor-pointer"
+                >
+                  Logout
+                </button>
+              </div>
+            ) : (
+              <div className="grid grid-cols-2 gap-2.5">
+                <Link
+                  href="/login"
+                  onClick={() => setIsOpen(false)}
+                  className="min-h-[48px] px-4 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white font-semibold text-base inline-flex items-center justify-center transition-colors"
+                >
+                  Login
+                </Link>
+                <Link
+                  href="/signup"
+                  onClick={() => setIsOpen(false)}
+                  className="min-h-[48px] px-5 rounded-full bg-brand-primary hover:bg-brand-primaryDark text-white font-semibold text-base inline-flex items-center justify-center shadow-md transition-colors"
+                >
+                  Sign up
+                </Link>
+              </div>
+            )}
 
             <div className="flex items-center justify-center text-sm font-semibold py-2 rounded-xl bg-white/5 text-white border border-white/10">
               <span className="text-brand-accent">EN</span>

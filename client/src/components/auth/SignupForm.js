@@ -89,6 +89,7 @@ export default function SignupForm() {
           password,
           role: "tourist",
           consent: true,
+          consentAt: new Date().toISOString(),
         }),
       });
 
@@ -113,7 +114,7 @@ export default function SignupForm() {
 
       setSuccessMsg("Account created! Redirecting...");
       setTimeout(() => {
-        router.push("/dashboard");
+        window.location.href = "/dashboard";
       }, 900);
     } catch {
       setApiError(

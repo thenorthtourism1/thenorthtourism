@@ -1,0 +1,187 @@
+// Story: HT-01 | Owner: Nazish | Dummy hotel data aligned with server/src/models/Hotel.js
+
+export const AREAS = [
+  "Hunza",
+  "Skardu",
+  "Gilgit",
+  "Nagar",
+  "Astore",
+  "Ghanche",
+  "Ghizer",
+];
+
+export const STAY_TYPES = ["All", "Hotel", "Guest house", "Resort", "Camp"];
+
+export const DUMMY_HOTELS = [
+  {
+    _id: "karakoram-view-inn",
+    name: "Karakoram View Inn",
+    area: "Hunza",
+    type: "Hotel",
+    verified: true,
+    rating: 4.9,
+    reviews: 128,
+    priceRange: { min: 14500, max: 22000, currency: "PKR" },
+    facilities: ["Solar heating", "Apricot tea", "Mountain view", "Wi-Fi"],
+    photos: ["/images/hero/karakoram-hero.jpg"],
+    contact: {
+      phone: "+92 300 0000001",
+      email: "info@karakoramview.pk",
+      whatsapp: "+92 300 0000001",
+    },
+    description:
+      "Panoramic views of Rakaposhi & Ultar Sar with complimentary local apricot tea and solar heating.",
+  },
+  {
+    _id: "deosai-rest-house",
+    name: "Deosai Rest House",
+    area: "Skardu",
+    type: "Guest house",
+    verified: true,
+    rating: 4.8,
+    reviews: 94,
+    priceRange: { min: 18000, max: 25000, currency: "PKR" },
+    facilities: ["Heated rooms", "Organic Balti dining", "Local guides"],
+    photos: ["/images/hero/karakoram-hero.jpg"],
+    contact: {
+      phone: "+92 300 0000002",
+      email: "stay@deosairesidence.pk",
+      whatsapp: "+92 300 0000002",
+    },
+    description:
+      "Gateway to the Land of Giants. Heated wooden suites with organic Balti dining and local guides.",
+  },
+  {
+    _id: "rakaposhi-lodge",
+    name: "Rakaposhi Lodge",
+    area: "Nagar",
+    type: "Hotel",
+    verified: true,
+    rating: 4.7,
+    reviews: 76,
+    priceRange: { min: 12000, max: 17500, currency: "PKR" },
+    facilities: ["Glacier viewpoint", "Fire pit", "Parking"],
+    photos: ["/images/hero/karakoram-hero.jpg"],
+    contact: {
+      phone: "+92 300 0000003",
+      email: "hello@rakaposhilodge.pk",
+      whatsapp: "+92 300 0000003",
+    },
+    description:
+      "Direct viewpoint of the Rakaposhi glacier wall, fire pit gatherings, and authentic northern hospitality.",
+  },
+  {
+    _id: "mountain-guest-house",
+    name: "Mountain Guest House",
+    area: "Gilgit",
+    type: "Guest house",
+    verified: false,
+    rating: 4.6,
+    reviews: 62,
+    priceRange: { min: 9500, max: 13000, currency: "PKR" },
+    facilities: ["Secure parking", "Generator backup", "Hot water"],
+    photos: ["/images/hero/karakoram-hero.jpg"],
+    contact: {
+      phone: "+92 300 0000004",
+      email: "info@mountainguest.pk",
+      whatsapp: "+92 300 0000004",
+    },
+    description:
+      "Central hub close to Gilgit Airport with secure vehicle parking, generator backup, and hot water.",
+  },
+  {
+    _id: "valley-lodge",
+    name: "Valley Lodge",
+    area: "Nagar",
+    type: "Hotel",
+    verified: false,
+    rating: 4.5,
+    reviews: 45,
+    priceRange: { min: 11000, max: 15000, currency: "PKR" },
+    facilities: ["Organic orchards", "Trek staging", "Restaurant"],
+    photos: ["/images/hero/karakoram-hero.jpg"],
+    contact: {
+      phone: "+92 300 0000005",
+      email: "stay@valleylodge.pk",
+      whatsapp: "+92 300 0000005",
+    },
+    description:
+      "Peaceful retreat surrounded by organic orchards. Ideal resting stop prior to Hopar Glacier trek.",
+  },
+  {
+    _id: "lakeview-resort",
+    name: "Lakeview Resort",
+    area: "Hunza",
+    type: "Resort",
+    verified: false,
+    rating: 4.6,
+    reviews: 51,
+    priceRange: { min: 16000, max: 26000, currency: "PKR" },
+    facilities: ["Lakefront cabins", "Boat excursions", "Sunset deck"],
+    photos: ["/images/hero/karakoram-hero.jpg"],
+    contact: {
+      phone: "+92 300 0000006",
+      email: "info@lakeviewhunza.pk",
+      whatsapp: "+92 300 0000006",
+    },
+    description:
+      "Waterfront cabins on Attabad Lake with private boat jet excursions and sunset deck dining.",
+  },
+  {
+    _id: "riverside-camp",
+    name: "Riverside Camp",
+    area: "Astore",
+    type: "Camp",
+    verified: false,
+    rating: 4.4,
+    reviews: 38,
+    priceRange: { min: 7500, max: 10500, currency: "PKR" },
+    facilities: ["Glamping pods", "Guided treks", "Trout BBQ"],
+    photos: ["/images/hero/karakoram-hero.jpg"],
+    contact: {
+      phone: "+92 300 0000007",
+      email: "camp@riversideastore.pk",
+      whatsapp: "+92 300 0000007",
+    },
+    description:
+      "Glamping pods along Rama stream with warm duvets, guided treks to Rama Lake, and trout barbecue.",
+  },
+  {
+    _id: "fort-view-guest-house",
+    name: "Fort View Guest House",
+    area: "Ghanche",
+    type: "Guest house",
+    verified: false,
+    rating: 4.5,
+    reviews: 29,
+    priceRange: { min: 8500, max: 12000, currency: "PKR" },
+    facilities: ["Royal gardens", "Quiet courtyards", "Traditional tea"],
+    photos: ["/images/hero/karakoram-hero.jpg"],
+    contact: {
+      phone: "+92 300 0000008",
+      email: "info@fortviewkhaplu.pk",
+      whatsapp: "+92 300 0000008",
+    },
+    description:
+      "Steps away from Khaplu Palace. Authentic royal gardens, wood-paneled corridors and quiet courtyards.",
+  },
+  {
+    _id: "pine-valley-hotel",
+    name: "Pine Valley Hotel",
+    area: "Ghizer",
+    type: "Hotel",
+    verified: false,
+    rating: 4.3,
+    reviews: 33,
+    priceRange: { min: 10500, max: 14000, currency: "PKR" },
+    facilities: ["Fishing permits", "Pine forest trails", "Parking"],
+    photos: ["/images/hero/karakoram-hero.jpg"],
+    contact: {
+      phone: "+92 300 0000009",
+      email: "info@pinevalleyghizer.pk",
+      whatsapp: "+92 300 0000009",
+    },
+    description:
+      "Phander Valley riverside refuge. Renowned for freshwater trout fishing permits and pine forest trails.",
+  },
+];

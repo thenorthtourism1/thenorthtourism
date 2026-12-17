@@ -42,9 +42,7 @@ export default function Hero() {
           {/* Main Heading */}
           <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold text-white tracking-tight leading-[1.08] mb-6 drop-shadow-md">
             Explore North with{" "}
-            <span className="text-brand-accent underline decoration-brand-accent/40 decoration-wavy decoration-2">
-              The North
-            </span>
+            <span className="text-brand-accent">The North</span>
           </h1>
 
           {/* Subtitle */}

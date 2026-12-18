@@ -8,7 +8,7 @@ import { ROLE_LABELS, getRedirectPathForRole } from "@/lib/auth";
 
 const navLinks = [
   { label: "Home", href: "/" },
-  { label: "Places", href: "/#places" },
+  { label: "Places", href: "/places" },
   { label: "Stays", href: "/#stays" },
   { label: "Weather", href: "/#weather" },
   { label: "Gallery", href: "/#gallery" },

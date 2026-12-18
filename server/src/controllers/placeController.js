@@ -1,5 +1,5 @@
 const mongoose = require('mongoose');
-const Place = require('../models/Place');
+const connectDB = require('../config/db');
 
 // Escape special characters so user text cannot break the regex
 const escapeRegex = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -9,6 +9,7 @@ const readQuery = (value) => (typeof value === 'string' ? value.trim() : '');
 
 const getPlaces = async (req, res) => {
   try {
+    await connectDB();
     const filter = { isActive: true };
 
     // region is another name for area (?region=Skardu works like ?area=Skardu)

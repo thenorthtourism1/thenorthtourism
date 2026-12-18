@@ -1,11 +1,12 @@
 const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
-
+const connectDB = require('../config/db');
 const ALLOWED_SIGNUP_ROLES = ['tourist', 'volunteer', 'hotel_partner'];
 
 const createToken = (user) =>
   jwt.sign(
+    
     { id: user._id, email: user.email, role: user.role },
     process.env.JWT_SECRET,
     { expiresIn: '7d' }
@@ -13,6 +14,7 @@ const createToken = (user) =>
 
 const signup = async (req, res) => {
   try {
+    await connectDB();
     const { name, email, phone, password, role, consent } = req.body;
 
     if (!name || !email || !password) {
@@ -60,6 +62,7 @@ const signup = async (req, res) => {
 
 const login = async (req, res) => {
   try {
+    await connectDB();
     const { email, password } = req.body;
 
     if (!email || !password) {

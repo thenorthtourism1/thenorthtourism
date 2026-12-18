@@ -65,7 +65,7 @@ export default function Navbar() {
               Home
             </Link>
             <Link
-              href="/#places"
+              href="/places"
               className="px-2 py-1.5 rounded-full text-slate-200 hover:text-white hover:bg-white/5 font-medium text-xs whitespace-nowrap transition-all"
             >
               Places

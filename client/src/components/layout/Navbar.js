@@ -95,7 +95,7 @@ export default function Navbar() {
               Stories
             </Link>
             <Link
-              href="/#road-status"
+              href="/safety-map"
               className="px-2 py-1.5 rounded-full text-slate-200 hover:text-white hover:bg-white/5 font-medium text-xs whitespace-nowrap transition-all"
             >
               Hazard Map

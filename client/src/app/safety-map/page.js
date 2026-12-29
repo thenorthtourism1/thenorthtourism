@@ -1,9 +1,11 @@
-// Story: WS-02 | Owner: Monam | Coming soon page (no road colours)
+// Story: WS-02 | Owner: Monam | Static GB route hazard map preview
+
+import StaticHazardMap from "@/components/safety-map/StaticHazardMap";
 
 export default function SafetyMapPage() {
   return (
     <main>
-      <h1>Coming soon page (no road colours)</h1>
+      <StaticHazardMap />
     </main>
   );
 }

@@ -1,0 +1,5 @@
+- **Owner:** Syeda Nazish Fatima (NORTH-309)
+- **Status:** SIMULATED prototype-only (no real-world accuracy claimed)
+- **Method:** Weighted rule-based SOS alert prioritization (severity, vulnerability, wait time, remote risk)
+- **How to run:** `python sos_baseline.py` or run `NORTH_309_sos_baseline.ipynb` in Google Colab
+- **Next step:** Connect to live backend SOS API and calibrate weights with emergency response experts

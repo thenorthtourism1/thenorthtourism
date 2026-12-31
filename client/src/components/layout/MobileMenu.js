@@ -13,7 +13,7 @@ const navLinks = [
   { label: "Weather", href: "/#weather" },
   { label: "Gallery", href: "/#gallery" },
   { label: "Stories", href: "/#gallery" },
-  { label: "Hazard Map", href: "/#road-status" },
+  { label: "Hazard Map", href: "/safety-map" },
   { label: "Plan a Trip", href: "/#how-it-works" },
 ];
 

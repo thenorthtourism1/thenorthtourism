@@ -87,7 +87,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  href="/#road-status"
+                  href="/safety-map"
                   className="hover:text-brand-accent transition-colors"
                 >
                   Hazard Map

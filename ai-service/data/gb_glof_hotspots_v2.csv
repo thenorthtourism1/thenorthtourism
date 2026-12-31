@@ -1,0 +1,5 @@
+site_id,site_name,district,province,roads_exposed_km_baseline,bridges_exposed_baseline,population_exposed_baseline,roads_exposed_km_planned,bridges_exposed_planned,population_exposed_planned,lat_approx,lng_approx,coord_note,risk_level,usage_note,source_pdf,source_page
+GLOF_01,Badswat,Ghizer,Gilgit-Baltistan,19.2,4,6300,7.11,1,1342,,,Not in PDF - add approximate OSM pin,High,"Exposure count only (map layer/popup, not Dijkstra edge weight)",GLOF 2025,verify exact page
+GLOF_02,Tersat Hundur,Ghizer,Gilgit-Baltistan,14.8,2,5500,4.97,1,1100,,,Not in PDF - add approximate OSM pin,High,"Exposure count only (map layer/popup, not Dijkstra edge weight)",GLOF 2025,verify exact page
+GLOF_03,Hinarchi (Hiranchi),Gilgit,Gilgit-Baltistan,8.0,4,6000,2.78,1,1750,,,Not in PDF - add approximate OSM pin,High,"Exposure count only (map layer/popup, not Dijkstra edge weight)",GLOF 2025,verify exact page
+GLOF_04,Reshun,Chitral,Khyber Pakhtunkhwa,12.5,3,4500,4.42,1,1120,,,Not in PDF - add approximate OSM pin,High,"Exposure count only (map layer/popup, not Dijkstra edge weight)",GLOF 2025,verify exact page

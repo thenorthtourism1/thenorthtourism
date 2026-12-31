@@ -1,3 +1,4 @@
+
 // Story: WS-01 | Owner: Nazish | Navbar component
 import Link from "next/link";
 import MobileMenu from "./MobileMenu";
@@ -6,7 +7,7 @@ import NavbarAuthActions from "./NavbarAuthActions";
 export default function Navbar() {
   return (
     <nav
-      className="fixed top-4 left-0 right-0 z-50 px-3 sm:px-5"
+      className="fixed top-4 left-0 right-0 z-[1000] px-3 sm:px-5"
       data-purpose="site-navigation"
     >
       <div className="max-w-[1440px] mx-auto">
@@ -43,7 +44,7 @@ export default function Navbar() {
             </div>
           </Link>
 
-          {/* Desktop Navigation Links (1280px+ / 100% PC zoom) */}
+          {/* Desktop Navigation Links */}
           <div className="hidden xl:flex items-center gap-0.5 2xl:gap-1 min-w-0">
             <Link
               href="/"
@@ -64,46 +65,28 @@ export default function Navbar() {
               </svg>
               Home
             </Link>
-            <Link
-              href="/places"
-              className="px-2 py-1.5 rounded-full text-slate-200 hover:text-white hover:bg-white/5 font-medium text-xs whitespace-nowrap transition-all"
-            >
+            <Link href="/places" className="px-2 py-1.5 rounded-full text-slate-200 hover:text-white hover:bg-white/5 font-medium text-xs whitespace-nowrap transition-all">
               Places
             </Link>
-            <Link
-              href="/#stays"
-              className="px-2 py-1.5 rounded-full text-slate-200 hover:text-white hover:bg-white/5 font-medium text-xs whitespace-nowrap transition-all"
-            >
+            <Link href="/#stays" className="px-2 py-1.5 rounded-full text-slate-200 hover:text-white hover:bg-white/5 font-medium text-xs whitespace-nowrap transition-all">
               Stays
             </Link>
-            <Link
-              href="/#weather"
-              className="px-2 py-1.5 rounded-full text-slate-200 hover:text-white hover:bg-white/5 font-medium text-xs whitespace-nowrap transition-all"
-            >
+            <Link href="/#weather" className="px-2 py-1.5 rounded-full text-slate-200 hover:text-white hover:bg-white/5 font-medium text-xs whitespace-nowrap transition-all">
               Weather
             </Link>
-            <Link
-              href="/#gallery"
-              className="px-2 py-1.5 rounded-full text-slate-200 hover:text-white hover:bg-white/5 font-medium text-xs whitespace-nowrap transition-all"
-            >
+            <Link href="/#gallery" className="px-2 py-1.5 rounded-full text-slate-200 hover:text-white hover:bg-white/5 font-medium text-xs whitespace-nowrap transition-all">
               Gallery
             </Link>
-            <Link
-              href="/#stories"
-              className="px-2 py-1.5 rounded-full text-slate-200 hover:text-white hover:bg-white/5 font-medium text-xs whitespace-nowrap transition-all"
-            >
+            <Link href="/#stories" className="px-2 py-1.5 rounded-full text-slate-200 hover:text-white hover:bg-white/5 font-medium text-xs whitespace-nowrap transition-all">
               Stories
             </Link>
             <Link
-              href="/#road-status"
+              href="/safety-map"
               className="px-2 py-1.5 rounded-full text-slate-200 hover:text-white hover:bg-white/5 font-medium text-xs whitespace-nowrap transition-all"
             >
               Hazard Map
             </Link>
-            <Link
-              href="/#how-it-works"
-              className="px-2 py-1.5 rounded-full text-slate-200 hover:text-white hover:bg-white/5 font-medium text-xs whitespace-nowrap transition-all"
-            >
+            <Link href="/#how-it-works" className="px-2 py-1.5 rounded-full text-slate-200 hover:text-white hover:bg-white/5 font-medium text-xs whitespace-nowrap transition-all">
               Plan a Trip
             </Link>
           </div>

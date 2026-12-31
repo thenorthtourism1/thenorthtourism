@@ -37,7 +37,10 @@ Advisor: Shehla Afzal (UMT)
 The North Tourism includes an interactive hazard map and risk-aware routing module for **Gilgit-Baltistan (GB), Pakistan** covering major corridors and gateways (Naran, Besham, Chilas, Jaglot, Gilgit, Skardu, and Hunza).
 
 ### Key Features
-- **Road-Network Data:** OSRM road geometry stored in `ai-service/road_segments.json` with risk-aware **Dijkstra** routing.
+- **Road-Network Data:** OSRM road geometry stored in `ai-service/data/road_segments.json` 8 primary corridors + 32 detailed sub-segments in ai-service/data/road_segments_detailed.json with risk-aware **Dijkstra** routing.
+
+Data credits: OpenStreetMap, OSRM, Open-Meteo, and NDMA seasonal hazard data.
+
 - **Location Search & Hybrid Routing:** Nominatim search (across Pakistan) combined with hybrid OSRM approach routing into GB gateways.
 - **Hazard & Weather Signals:** NDMA seasonal hazard CSV data and Open-Meteo weather integration served via FastAPI (`ai-service`).
 - **Frontend Page:** Interactive map with hazard layer toggles, route comparison, and live GPS (`My Location`) at `/safety-map`.

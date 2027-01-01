@@ -2,6 +2,7 @@ import csv
 import json
 import heapq
 import time
+from datetime import datetime, timezone
 from collections import defaultdict
 from pathlib import Path
 from typing import Optional
@@ -291,7 +292,34 @@ async def evaluate_all_segments(month: str = "Dec"):
 
 
 # --- 6. DIJKSTRA ROUTING ---
-def run_dijkstra(segments, start: str, goal: str, risk_aware: bool = False, penalty: float = 1.5):
+STALE_HOURS = 6.0  # NORTH-109 / HM-04: records older than 6h => Grey / Needs update
+
+
+def is_segment_outdated(seg: dict, now_utc: Optional[datetime] = None) -> bool:
+    """Returns True if segment has no valid timestamp or is older than 6 hours."""
+    raw_ts = seg.get("last_updated")
+    if not raw_ts:
+        return True
+    try:
+        dt = datetime.fromisoformat(str(raw_ts).replace("Z", "+00:00"))
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        now = now_utc or datetime.now(timezone.utc)
+        return (now - dt).total_seconds() > STALE_HOURS * 3600
+    except (ValueError, TypeError):
+        return True
+
+
+def run_dijkstra(
+    segments,
+    start: str,
+    goal: str,
+    risk_aware: bool = False,
+    penalty: float = 1.5,
+    uncertain_penalty: float = 0.35,
+    stale_penalty: float = 0.50,
+    now_utc: Optional[datetime] = None,
+):
     graph = defaultdict(list)
     for s in segments:
         graph[s["from"]].append((s["to"], s))
@@ -308,7 +336,9 @@ def run_dijkstra(segments, start: str, goal: str, risk_aware: bool = False, pena
 
         if node == goal:
             max_risk = max((e["estimated_risk"] or 0 for e in edge_logs), default=0)
-            avg_risk = round(sum((e["estimated_risk"] or 0) for e in edge_logs) / len(edge_logs), 1) if edge_logs else 0
+            avg_risk = round(
+                sum((e["estimated_risk"] or 0) for e in edge_logs) / len(edge_logs), 1
+            ) if edge_logs else 0
             return {
                 "path": path,
                 "distance_km": round(dist_sum, 1),
@@ -321,6 +351,8 @@ def run_dijkstra(segments, start: str, goal: str, risk_aware: bool = False, pena
                         "name": e["name"],
                         "distance_km": e["distance_km"],
                         "verified_status": e["verified_status"],
+                        "effective_status": e.get("effective_status", e["verified_status"]),
+                        "is_outdated": e.get("is_outdated", False),
                         "estimated_risk": e["estimated_risk"],
                         "risk_band": e["risk_band"],
                         "coords": e["coords"],
@@ -330,18 +362,39 @@ def run_dijkstra(segments, start: str, goal: str, risk_aware: bool = False, pena
             }
 
         for nxt, seg in graph[node]:
-            if risk_aware and seg["verified_status"] == "Red":
+            status = seg.get("verified_status", "Grey")
+            outdated = is_segment_outdated(seg, now_utc=now_utc)
+
+            # 1) PB-144: Verified Blocked (Red) edges are NEVER used in risk-aware mode
+            if risk_aware and status == "Red":
                 continue
+
             if risk_aware:
-                r_norm = (seg["estimated_risk"] / 100.0) if seg["estimated_risk"] is not None else 0.75
-                step_cost = seg["distance_km"] * (1.0 + penalty * r_norm)
+                r_norm = (seg["estimated_risk"] / 100.0) if seg.get("estimated_risk") is not None else 0.75
+                extra_penalty = 0.0
+
+                # 2) PB-144: Uncertain (Yellow) penalty
+                if status == "Yellow":
+                    extra_penalty += uncertain_penalty
+
+                # 3) PB-144 + NORTH-109 (HM-04): Grey or >6h outdated penalty
+                if status == "Grey" or outdated:
+                    extra_penalty += stale_penalty
+
+                step_cost = seg["distance_km"] * (1.0 + penalty * r_norm + extra_penalty)
             else:
                 step_cost = seg["distance_km"]
-            heapq.heappush(pq, (cost + step_cost, dist_sum + seg["distance_km"], nxt, path + [nxt], edge_logs + [seg]))
+
+            edge_entry = dict(seg)
+            edge_entry["is_outdated"] = outdated
+            edge_entry["effective_status"] = "Grey" if (status != "Red" and outdated) else status
+
+            heapq.heappush(
+                pq,
+                (cost + step_cost, dist_sum + seg["distance_km"], nxt, path + [nxt], edge_logs + [edge_entry]),
+            )
 
     return None
-
-
 # --- 7. API ENDPOINTS ---
 class RouteRequest(BaseModel):
     origin: str = "Naran"

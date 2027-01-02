@@ -200,7 +200,7 @@ export default function SafetyMapPage() {
   }, [compareRoutes]);
 
   return (
-    <main className="mx-auto max-w-[1600px] px-4 pb-8 pt-28 text-slate-900">
+    <main className="mx-auto max-w-7xl px-3 sm:px-6 pb-12 pt-24 sm:pt-28 text-slate-900">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold">Gilgit-Baltistan Hazard Map &amp; Risk-Aware Routing</h1>
@@ -234,9 +234,9 @@ export default function SafetyMapPage() {
         </div>
       )}
 
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 lg:gap-5 lg:grid-cols-12 items-start">
         {/* Left Route Planner Panel */}
-        <section className="space-y-4 rounded-xl border bg-white p-5 shadow-sm">
+        <section className="lg:col-span-4 xl:col-span-3 space-y-4 rounded-xl border bg-white p-4 sm:p-5 shadow-sm">
           <h2 className="text-lg font-semibold">Route Planner</h2>
 
           {/* Origin Search Box (Nominatim Autocomplete) */}
@@ -371,7 +371,7 @@ export default function SafetyMapPage() {
         </section>
 
         {/* Right Map Area */}
-        <section className="lg:col-span-3">
+        <section className="lg:col-span-8 xl:col-span-9 min-w-0">
           <div className="overflow-hidden rounded-xl border bg-white p-2 shadow-sm">
             <SafetyHazardMap
               segments={segments}

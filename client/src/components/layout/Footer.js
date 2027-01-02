@@ -95,7 +95,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  href="/#weather"
+                  href="/weather"
                   className="hover:text-brand-accent transition-colors"
                 >
                   Weather

@@ -71,7 +71,7 @@ export default function Navbar() {
             <Link href="/#stays" className="px-2 py-1.5 rounded-full text-slate-200 hover:text-white hover:bg-white/5 font-medium text-xs whitespace-nowrap transition-all">
               Stays
             </Link>
-            <Link href="/#weather" className="px-2 py-1.5 rounded-full text-slate-200 hover:text-white hover:bg-white/5 font-medium text-xs whitespace-nowrap transition-all">
+            <Link href="/weather" className="px-2 py-1.5 rounded-full text-slate-200 hover:text-white hover:bg-white/5 font-medium text-xs whitespace-nowrap transition-all">
               Weather
             </Link>
             <Link href="/#gallery" className="px-2 py-1.5 rounded-full text-slate-200 hover:text-white hover:bg-white/5 font-medium text-xs whitespace-nowrap transition-all">

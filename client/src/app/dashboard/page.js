@@ -67,7 +67,7 @@ const ROLE_CONFIG = {
         title: "Regional Weather Hub",
         description:
           "Track mountain pass forecasts and sudden weather alerts for your assigned valley.",
-        href: "/#weather",
+        href: "/weather",
         actionLabel: "Check Weather",
       },
     ],

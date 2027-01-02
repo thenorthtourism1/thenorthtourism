@@ -395,6 +395,47 @@ def run_dijkstra(
             )
 
     return None
+def find_alternative_routes(
+    segments: list,
+    origin: str,
+    destination: str,
+    penalty: float = 1.5,
+    max_alternatives: int = 2,
+):
+    """Return up to `max_alternatives` distinct risk-aware routes excluding blocked roads."""
+    primary = run_dijkstra(segments, origin, destination, risk_aware=True, penalty=penalty)
+    if not primary:
+        return None, []
+
+    primary_ids = tuple(e["segment_id"] for e in primary.get("segments", []))
+    seen_paths = {primary_ids}
+    alternatives = []
+    # Keep track of blocked edge sets to discover multiple distinct detours
+    queue = [set()]
+
+    while queue and len(alternatives) < max_alternatives:
+        blocked_set = queue.pop(0)
+        base_segs = [s for s in segments if s["segment_id"] not in blocked_set]
+        current = run_dijkstra(base_segs, origin, destination, risk_aware=True, penalty=penalty)
+        if not current:
+            continue
+
+        for edge in current.get("segments", []):
+            new_blocked = blocked_set | {edge["segment_id"]}
+            filtered = [s for s in segments if s["segment_id"] not in new_blocked]
+            candidate = run_dijkstra(filtered, origin, destination, risk_aware=True, penalty=penalty)
+            if not candidate:
+                continue
+            cand_ids = tuple(e["segment_id"] for e in candidate.get("segments", []))
+            if cand_ids and cand_ids not in seen_paths:
+                seen_paths.add(cand_ids)
+                alternatives.append(candidate)
+                queue.append(new_blocked)
+                if len(alternatives) >= max_alternatives:
+                    break
+
+    alternatives.sort(key=lambda r: r.get("weighted_cost", r.get("distance_km", 0)))
+    return primary, alternatives[:max_alternatives]
 # --- 7. API ENDPOINTS ---
 class RouteRequest(BaseModel):
     origin: str = "Naran"
@@ -429,11 +470,32 @@ async def get_segments(month: str = Query("Dec")):
 
 @app.post("/api/route/compare")
 async def compare_routes(req: RouteRequest):
+    t0 = time.perf_counter()
     segs = await evaluate_all_segments(req.month)
     baseline = run_dijkstra(segs, req.origin, req.destination, risk_aware=False)
-    risk_aware = run_dijkstra(segs, req.origin, req.destination, risk_aware=True, penalty=req.penalty)
+    risk_aware, alternatives = find_alternative_routes(
+        segs, req.origin, req.destination, penalty=req.penalty, max_alternatives=2
+    )
+    compute_time_ms = round((time.perf_counter() - t0) * 1000, 2)
+
     if not baseline and not risk_aware:
         raise HTTPException(status_code=404, detail="No route found between selected nodes.")
+
+    # PB-146: Warning when no supported/open risk-aware route exists
+    has_supported_route = risk_aware is not None
+    warning = None
+    if not has_supported_route:
+        warning = (
+            "No fully supported open route is currently available. "
+            "All corridors between the selected nodes are blocked or unverified. "
+            "Please check with local authorities before travelling."
+        )
+    elif any(e.get("is_outdated") for e in risk_aware.get("segments", [])):
+        warning = (
+            "One or more segments on this route have outdated status (>6h). "
+            "Proceed with caution and confirm conditions locally."
+        )
+
     return {
         "origin": req.origin,
         "destination": req.destination,
@@ -441,6 +503,10 @@ async def compare_routes(req: RouteRequest):
         "month": req.month,
         "baseline_shortest": baseline,
         "risk_aware": risk_aware,
+        "alternatives": alternatives,
+        "has_supported_route": has_supported_route,
+        "warning": warning,
+        "compute_time_ms": compute_time_ms,
     }
 
 

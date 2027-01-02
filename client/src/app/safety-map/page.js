@@ -388,45 +388,119 @@ export default function SafetyMapPage() {
       </div>
 
       {/* Side-by-Side Route Comparison Cards */}
+ {/* Safety Warning Banner (PB-146 / NORTH-416) */}
+      {routeData && (routeData.warning || routeData.has_supported_route === false) && (
+        <div
+          className={`mt-6 rounded-xl border px-5 py-4 text-sm shadow-sm ${
+            routeData.has_supported_route === false
+              ? "border-red-300 bg-red-50 text-red-900"
+              : "border-amber-300 bg-amber-50 text-amber-900"
+          }`}
+        >
+          <p className="font-bold">
+            {routeData.has_supported_route === false
+              ? "⚠️ No Supported Open Route Available"
+              : "⚠️ Safety Notice / Outdated Segment Caution"}
+          </p>
+          <p className="mt-1">
+            {routeData.warning ||
+              "All corridors are currently blocked or unverified. Please contact local authorities / check back later."}
+          </p>
+        </div>
+      )}
+
+      {/* Side-by-Side Route Comparison Cards */}
       {routeData && (
-        <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
-          <div className="rounded-xl border bg-white p-5 shadow-sm">
-            <h3 className="text-base font-bold text-slate-800">1. Baseline Shortest Route (Dijkstra)</h3>
-            {routeData.baseline_shortest ? (
-              <div className="mt-2 space-y-1 text-sm">
-                {approachLeg && (
-                  <p className="text-xs text-slate-500">
-                    Approach: {approachLeg.fromLabel} → {approachLeg.gateway} ({approachLeg.distance_km} km, outside GB)
-                  </p>
-                )}
-                <p><strong>GB Path:</strong> {routeData.baseline_shortest.path.join(" → ")}</p>
-                <p><strong>GB Distance:</strong> {routeData.baseline_shortest.distance_km} km</p>
-                <p><strong>Highest Segment Risk:</strong> {routeData.baseline_shortest.max_segment_risk} / 100</p>
-                <p><strong>Avg Risk:</strong> {routeData.baseline_shortest.avg_segment_risk} / 100</p>
-              </div>
-            ) : (
-              <p className="mt-2 text-sm text-red-600">No route available.</p>
-            )}
+        <div className="mt-6 space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+            <span>
+              <strong>Compute Time:</strong>{" "}
+              {routeData.compute_time_ms !== undefined
+                ? `${routeData.compute_time_ms} ms`
+                : "N/A"}
+            </span>
+            <span>
+              <strong>Supported Open Route:</strong>{" "}
+              {routeData.has_supported_route === false ? (
+                <span className="font-semibold text-red-600">No</span>
+              ) : (
+                <span className="font-semibold text-green-700">Yes</span>
+              )}
+            </span>
           </div>
 
-          <div className="rounded-xl border border-sky-200 bg-sky-50/40 p-5 shadow-sm">
-            <h3 className="text-base font-bold text-sky-900">2. Risk-Aware Route (Red Excluded)</h3>
-            {routeData.risk_aware ? (
-              <div className="mt-2 space-y-1 text-sm">
-                {approachLeg && (
-                  <p className="text-xs text-slate-500">
-                    Approach: {approachLeg.fromLabel} → {approachLeg.gateway} ({approachLeg.distance_km} km, outside GB)
-                  </p>
-                )}
-                <p><strong>GB Path:</strong> {routeData.risk_aware.path.join(" → ")}</p>
-                <p><strong>GB Distance:</strong> {routeData.risk_aware.distance_km} km</p>
-                <p><strong>Weighted Cost:</strong> {routeData.risk_aware.weighted_cost}</p>
-                <p><strong>Highest Segment Risk:</strong> {routeData.risk_aware.max_segment_risk} / 100</p>
-              </div>
-            ) : (
-              <p className="mt-2 text-sm text-red-600">No safe route available (all paths blocked).</p>
-            )}
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <div className="rounded-xl border bg-white p-5 shadow-sm">
+              <h3 className="text-base font-bold text-slate-800">
+                1. Baseline Shortest Route (Dijkstra)
+              </h3>
+              {routeData.baseline_shortest ? (
+                <div className="mt-2 space-y-1 text-sm">
+                  {approachLeg && (
+                    <p className="text-xs text-slate-500">
+                      Approach: {approachLeg.fromLabel} → {approachLeg.gateway} ({approachLeg.distance_km} km, outside GB)
+                    </p>
+                  )}
+                  <p><strong>GB Path:</strong> {routeData.baseline_shortest.path.join(" → ")}</p>
+                  <p><strong>GB Distance:</strong> {routeData.baseline_shortest.distance_km} km</p>
+                  <p><strong>Highest Segment Risk:</strong> {routeData.baseline_shortest.max_segment_risk} / 100</p>
+                  <p><strong>Avg Risk:</strong> {routeData.baseline_shortest.avg_segment_risk} / 100</p>
+                </div>
+              ) : (
+                <p className="mt-2 text-sm text-red-600">No route available.</p>
+              )}
+            </div>
+
+            <div className="rounded-xl border border-sky-200 bg-sky-50/40 p-5 shadow-sm">
+              <h3 className="text-base font-bold text-sky-900">
+                2. Primary Risk-Aware Route (Red Excluded)
+              </h3>
+              {routeData.risk_aware ? (
+                <div className="mt-2 space-y-1 text-sm">
+                  {approachLeg && (
+                    <p className="text-xs text-slate-500">
+                      Approach: {approachLeg.fromLabel} → {approachLeg.gateway} ({approachLeg.distance_km} km, outside GB)
+                    </p>
+                  )}
+                  <p><strong>GB Path:</strong> {routeData.risk_aware.path.join(" → ")}</p>
+                  <p><strong>GB Distance:</strong> {routeData.risk_aware.distance_km} km</p>
+                  <p><strong>Weighted Cost:</strong> {routeData.risk_aware.weighted_cost}</p>
+                  <p><strong>Highest Segment Risk:</strong> {routeData.risk_aware.max_segment_risk} / 100</p>
+                </div>
+              ) : (
+                <p className="mt-2 text-sm text-red-600">
+                  No safe route available (all paths blocked).
+                </p>
+              )}
+            </div>
           </div>
+
+          {/* Alternative Routes (PB-146 / NORTH-416) */}
+          {Array.isArray(routeData.alternatives) && routeData.alternatives.length > 0 && (
+            <div>
+              <h3 className="mb-3 text-base font-bold text-slate-800">
+                Alternative Risk-Aware Routes ({routeData.alternatives.length})
+              </h3>
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                {routeData.alternatives.map((alt, idx) => (
+                  <div
+                    key={alt.path ? alt.path.join("-") : idx}
+                    className="rounded-xl border border-emerald-200 bg-emerald-50/40 p-4 shadow-sm"
+                  >
+                    <h4 className="text-sm font-bold text-emerald-900">
+                      Alternative #{idx + 1}
+                    </h4>
+                    <div className="mt-2 space-y-1 text-sm">
+                      <p><strong>GB Path:</strong> {alt.path?.join(" → ")}</p>
+                      <p><strong>GB Distance:</strong> {alt.distance_km} km</p>
+                      <p><strong>Weighted Cost:</strong> {alt.weighted_cost}</p>
+                      <p><strong>Highest Segment Risk:</strong> {alt.max_segment_risk} / 100</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       )}
     </main>

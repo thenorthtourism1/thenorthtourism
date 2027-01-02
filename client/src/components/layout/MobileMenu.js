@@ -10,7 +10,7 @@ const navLinks = [
   { label: "Home", href: "/" },
   { label: "Places", href: "/places" },
   { label: "Stays", href: "/#stays" },
-  { label: "Weather", href: "/#weather" },
+  { label: "Weather", href: "/weather" },
   { label: "Gallery", href: "/#gallery" },
   { label: "Stories", href: "/#gallery" },
   { label: "Hazard Map", href: "/safety-map" },

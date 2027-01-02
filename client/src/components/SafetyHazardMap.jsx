@@ -100,24 +100,11 @@ export default function SafetyHazardMap({
         );
       }
 
-      // 1. Subtle Risk-Aware route halo underneath
-      if (showSelectedRoute && routeData?.risk_aware?.segments?.length) {
-        routeData.risk_aware.segments.forEach((seg) => {
-          L.polyline(seg.coords, {
-            color: "#0284c7",
-            weight: 11,
-            opacity: 0.28,
-          }).addTo(group);
-        });
-      }
-
+      
       // 2. Draw road segments (all network OR only selected route)
       const segmentsToDraw = showAllRoads
-        ? segments
-        : showSelectedRoute
-        ? segments.filter((seg) => routeIds.has(seg.segment_id))
+        ? segments.filter((seg) => !(showSelectedRoute && routeIds.has(seg.segment_id)))
         : [];
-
       segmentsToDraw.forEach((seg) => {
         if (!seg.coords || seg.coords.length < 2) return;
 
@@ -157,35 +144,61 @@ export default function SafetyHazardMap({
           </div>
         `;
 
-        // White casing underneath
+       // Thin white casing so road status colors pop cleanly on the map
         L.polyline(seg.coords, {
           color: "#ffffff",
-          weight: 9,
+          weight: 5.5,
           opacity: 0.9,
+          lineCap: "round",
+          lineJoin: "round",
         }).addTo(group);
 
-        // Bright main road status line
+        // Crisp, clearly visible status color line (Green / Yellow / Red)
         L.polyline(seg.coords, {
           color,
-          weight: 5,
-          opacity: 0.98,
+          weight: 3.5,
+          opacity: 0.9,
+          lineCap: "round",
+          lineJoin: "round",
         })
           .bindPopup(popupHtml)
           .addTo(group);
       });
 
-      // 3. Highlight Baseline Shortest route (dashed slate)
-      if (showSelectedRoute && routeData?.baseline_shortest?.segments?.length) {
-        routeData.baseline_shortest.segments.forEach((seg) => {
+// 1. Clean, slim Google Maps–style Risk-Aware Route
+      if (showSelectedRoute && routeData?.risk_aware?.segments?.length) {
+        routeData.risk_aware.segments.forEach((seg) => {
+          // Thin dark navy casing
           L.polyline(seg.coords, {
-            color: "#1e293b",
-            weight: 3,
-            dashArray: "8, 8",
-            opacity: 0.85,
+            color: "#1e3a8a",
+            weight: 6,
+            opacity: 1,
+            lineCap: "round",
+            lineJoin: "round",
+          }).addTo(group);
+
+          // Slim bright blue inner line
+          L.polyline(seg.coords, {
+            color: "#2563eb",
+            weight: 3.5,
+            opacity: 1,
+            lineCap: "round",
+            lineJoin: "round",
           }).addTo(group);
         });
       }
-
+// 3. Crisp dashed black Baseline Shortest line on top
+      if (showSelectedRoute && routeData?.baseline_shortest?.segments?.length) {
+        routeData.baseline_shortest.segments.forEach((seg) => {
+          L.polyline(seg.coords, {
+            color: "#0f172a",
+            weight: 1.5,
+            dashArray: "5, 6",
+            opacity: 0.9,
+            lineCap: "round",
+          }).addTo(group);
+        });
+      }
       // 3b. Draw outside-GB approach leg (standard OSRM dashed grey/blue line)
       if (showSelectedRoute && approachLeg?.coords?.length >= 2) {
         L.polyline(approachLeg.coords, {

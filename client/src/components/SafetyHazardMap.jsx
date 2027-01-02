@@ -44,12 +44,21 @@ export default function SafetyHazardMap({
       if (!isMounted || !containerRef.current || mapRef.current) return;
 
       const map = L.map(containerRef.current, {
-        center: [35.78, 74.65],
-        zoom: 9,
-        minZoom: 5,
-        scrollWheelZoom: true,
-      });
+  center: [35.9208, 74.308],
+  zoom: 8,
+  minZoom: 6,
+  maxZoom: 15,
+  zoomSnap: 0.5,
+  zoomDelta: 0.5,
+  wheelPxPerZoomLevel: 160,
+  scrollWheelZoom: false, // Default off so page scroll stays smooth
+  dragging: true,
+  tap: false,
+});
 
+// Enable zoom on click, disable when mouse leaves the map
+map.on("click", () => map.scrollWheelZoom.enable());
+map.on("mouseout", () => map.scrollWheelZoom.disable());
       // Clean bright English tiles
       L.tileLayer("https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}", {
         attribution:

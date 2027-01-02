@@ -1,4 +1,5 @@
 // Story: WS-01 | Owner: Nazish | Root layout with Inter font, AuthProvider, Navbar, and Footer
+import '../Styles/theme.css';
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { AuthProvider } from "@/context/AuthContext";
